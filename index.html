@@ -131,6 +131,12 @@ h1{font-size:28px;margin:0}
 .capa h2{font-size:32px;max-width:340px;margin-bottom:10px}
 .capa p{font-size:20px}
 .capa .btn{max-width:340px;font-size:20px;padding:20px 12px}
+
+/* tarjeta de vídeo a pantalla completa, con botón de cerrar bien visible */
+.card.video-card{max-width:100%;width:100%;height:100dvh;max-height:100dvh;border-radius:0;border-top:0}
+.card.video-card .media video{width:auto;max-width:100%;height:calc(100dvh - 260px);max-height:72dvh;margin:0 auto}
+.card.video-card .close{width:auto;height:52px;padding:0 20px;background:#fff;color:#141A2C;border-radius:999px;font-size:19px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.card.video-card .cerrar-video{margin-top:12px}
 </style>
 </head>
 <body>
@@ -374,8 +380,14 @@ function open(i){
              el("small",{},f.validade));
     c.replaceChildren(k);
   } else {
-    c.replaceChildren(media(f), el("p",{class:"caption"},f.texto));
+    const cerrarVideo = el("button",{class:"btn secondary cerrar-video"},"✕ Cerrar vídeo");
+    cerrarVideo.onclick = close;
+    c.replaceChildren(media(f), el("p",{class:"caption"},f.texto), ...(f.tipo === "video" ? [cerrarVideo] : []));
   }
+  const card = document.querySelector(".card");
+  const esVideo = f.tipo === "video";
+  card.classList.toggle("video-card", esVideo);
+  $("close").textContent = esVideo ? "✕ Cerrar" : "×";
   updateLink(f);
   stopMusic();
   lastFocus = document.activeElement;
@@ -386,6 +398,8 @@ function open(i){
 }
 
 function close(){
+  document.querySelector(".card").classList.remove("video-card");
+  $("close").textContent = "×";
   $("content").replaceChildren(); // para audio y vídeo
   $("overlay").hidden = true;
   document.body.style.overflow = "";
