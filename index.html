@@ -314,9 +314,9 @@ function media(f){
     }
   } else if (f.tipo === "audio"){
     const a = el("audio",{controls:"",preload:"metadata",src:f.url}); a.onerror = fail;
-    a.defaultPlaybackRate = a.playbackRate = 1.5;
-    a.onplay = () => { if (!a.dataset.ok){ a.playbackRate = 1.5; a.dataset.ok = 1; } };
-    box.append(a, el("small",{},"Velocidad 1,5×"));
+    a.defaultPlaybackRate = a.playbackRate = 1;
+    a.onplay = () => { if (!a.dataset.ok){ a.playbackRate = 1; a.dataset.ok = 1; } };
+    box.append(a, el("small",{},"Velocidad normal"));
   } else {
     const yt = f.url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
     if (yt){
